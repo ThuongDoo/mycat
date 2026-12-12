@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Mimi Neko – Cô bé tai mèo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Thanh trạng thái ===== -->
+  <header id="topbar">
+    <div class="stats">
+      <div class="stat" data-stat="hunger" title="No bụng"><span class="ico">🍙</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-stat="fun" title="Vui vẻ"><span class="ico">🎈</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-stat="energy" title="Năng lượng"><span class="ico">⚡</span><div class="bar"><i></i></div></div>
+      <div class="stat" data-stat="clean" title="Sạch sẽ"><span class="ico">🧼</span><div class="bar"><i></i></div></div>
+    </div>
+    <div class="meta">
+      <button id="affChip" class="chip aff" title="Độ thân mật">
+        <span>💗 <b id="affLv">1</b> · <small id="affTitle">Người lạ</small></span>
+        <div class="xpbar"><i id="affFill"></i></div>
+      </button>
+      <div class="chip coins" title="Xu"><span>💰</span><b class="coinsVal">0</b></div>
+    </div>
+  </header>
+
+  <!-- ===== Căn phòng ===== -->
+  <main id="stage">
+    <div class="room" id="room">
+      <div class="window"><div class="sky"><span class="sun"></span><span class="moon"></span><span class="cloud c1"></span><span class="cloud c2"></span></div></div>
+      <div id="decLight" class="dec"></div>
+      <div class="shelf"><span id="decShelf"></span></div>
+      <div id="decPoster" class="dec"></div>
+      <div class="floor"></div>
+      <div class="rug"></div>
+      <div id="decLeft" class="dec"></div>
+      <div id="decRight" class="dec"></div>
+    </div>
+
+    <div id="charWrap">
+      <div id="bubble" class="bubble-say"></div>
+      <svg id="girl" class="girl" viewBox="0 0 400 610" data-expr="normal" aria-label="Mimi">
+        <defs>
+          <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="eye-stop-dark"/>
+            <stop offset="0.55" class="eye-stop"/>
+            <stop offset="1" class="eye-stop-light"/>
+          </linearGradient>
+          <clipPath id="clipL"><ellipse cx="160" cy="212" rx="25" ry="30"/></clipPath>
+          <clipPath id="clipR"><ellipse cx="240" cy="212" rx="25" ry="30"/></clipPath>
+          <radialGradient id="shadowGrad"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <ellipse cx="200" cy="594" rx="120" ry="16" fill="url(#shadowGrad)"/>
+
+        <g class="charOuter">
+          <!-- Đuôi -->
+          <g class="tail" data-zone="tail">
+            <path class="hair-stroke" d="M238,452 C330,470 345,385 322,335 C305,295 328,262 356,250" fill="none" stroke-width="22" stroke-linecap="round"/>
+            <path class="hair-light-stroke" d="M330,300 C332,280 342,262 356,250" fill="none" stroke-width="12" stroke-linecap="round"/>
+            <path d="M238,452 C330,470 345,385 322,335 C305,295 328,262 356,250" fill="none" stroke="transparent" stroke-width="44"/>
+            <g transform="translate(330 410)"><path d="M-14,-4 L-2,0 L-14,6 Z M14,-4 L2,0 L14,6 Z" fill="#ff4d7d" class="ln"/><circle r="5" fill="#ffd34d" class="ln"/></g>
+          </g>
+
+          <!-- Chân -->
+          <g data-zone="body">
+            <rect x="170" y="460" width="22" height="125" rx="8" class="skin ln"/>
+            <rect x="208" y="460" width="22" height="125" rx="8" class="skin ln"/>
+            <rect x="169" y="548" width="24" height="34" rx="6" fill="#fff" class="ln"/>
+            <rect x="207" y="548" width="24" height="34" rx="6" fill="#fff" class="ln"/>
+            <ellipse cx="178" cy="589" rx="20" ry="10" fill="#5a3b4f" class="ln"/>
+            <ellipse cx="222" cy="589" rx="20" ry="10" fill="#5a3b4f" class="ln"/>
+          </g>
+
+          <g class="upper">
+            <!-- Tóc sau -->
+            <path data-zone="head" class="hair ln" d="M100,180 Q95,72 200,72 Q305,72 300,180 Q312,320 332,430 Q305,448 282,418 Q274,330 262,262 L138,262 Q126,330 118,418 Q95,448 68,430 Q88,320 100,180 Z"/>
+
+            <!-- Thân + trang phục -->
+            <g data-zone="body">
+              <g class="armL">
+                <path d="M156,342 Q138,390 128,440" class="skin-stroke" fill="none" stroke-width="20" stroke-linecap="round"/>
+                <circle cx="128" cy="442" r="12" class="skin ln"/>
+                <path data-o="hoodie" d="M156,342 Q138,390 130,428" stroke="#b9a3ff" stroke-width="27" fill="none" stroke-linecap="round"/>
+                <path data-o="kimono" d="M146,333 L110,430 Q124,446 150,438 L172,350 Z" fill="#e2516a" class="ln"/>
+              </g>
+              <g class="armR">
+                <path d="M244,342 Q262,390 272,440" class="skin-stroke" fill="none" stroke-width="20" stroke-linecap="round"/>
+                <circle cx="272" cy="442" r="12" class="skin ln"/>
+                <path data-o="hoodie" d="M244,342 Q262,390 270,428" stroke="#b9a3ff" stroke-width="27" fill="none" stroke-linecap="round"/>
+                <path data-o="kimono" d="M254,333 L290,430 Q276,446 250,438 L228,350 Z" fill="#e2516a" class="ln"/>
+              </g>
+
+              <!-- Thủy thủ -->
+              <g data-o="sailor">
+                <path fill="#4a5d9c" class="ln" d="M154,330 Q200,316 246,330 L264,440 L136,440 Z"/>
+                <path fill="#4a5d9c" class="ln" d="M136,428 L264,428 L308,522 Q200,548 92,522 Z"/>
+                <path d="M96,514 Q200,540 304,514 L308,522 Q200,548 92,522 Z" fill="#fff" class="ln"/>
+                <path stroke="#34447a" d="M170,440 L160,530 M200,442 L200,538 M230,440 L240,530" stroke-width="3" fill="none"/>
+                <circle cx="158" cy="342" r="18" fill="#4a5d9c" class="ln"/>
+                <circle cx="242" cy="342" r="18" fill="#4a5d9c" class="ln"/>
+                <path d="M172,322 L200,362 L228,322 Q200,332 172,322 Z" fill="#fff" class="ln"/>
+                <g transform="translate(200 360)"><path d="M-22,-8 L-3,0 L-22,10 Z M22,-8 L3,0 L22,10 Z" fill="#ff4d7d" class="ln"/><circle r="6" fill="#ff7aa0" class="ln"/></g>
+              </g>
+              <!-- Hoodie -->
+              <g data-o="hoodie">
+                <path d="M138,430 L262,430 L268,484 L206,484 L200,468 L194,484 L132,484 Z" fill="#4a5d9c" class="ln"/>
+                <path d="M150,328 Q200,312 250,328 L266,446 Q200,456 134,446 Z" fill="#b9a3ff" class="ln"/>
+                <path d="M166,322 Q200,352 234,322" fill="none" stroke="#9a83e6" stroke-width="10" stroke-linecap="round"/>
+                <path d="M190,338 L188,368 M210,338 L212,368" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M165,398 L235,398 L243,432 L157,432 Z" fill="#a58ff0" class="ln"/>
+                <text x="200" y="390" font-size="22" text-anchor="middle">🐾</text>
+                <circle cx="158" cy="342" r="18" fill="#b9a3ff"/>
+                <circle cx="242" cy="342" r="18" fill="#b9a3ff"/>
+              </g>
+              <!-- Váy hè -->
+              <g data-o="summer">
+                <path d="M150,348 Q158,326 186,322 L214,322 Q242,326 250,348 Z" class="skin ln"/>
+                <path d="M140,428 L260,428 L294,514 Q200,534 106,514 Z" fill="#fff7d6" class="ln"/>
+                <path d="M158,334 Q200,326 242,334 L258,438 L142,438 Z" fill="#fff7d6" class="ln"/>
+                <path d="M166,336 L174,320 M234,336 L226,320" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#ffb347"><circle cx="170" cy="470" r="6"/><circle cx="230" cy="490" r="6"/><circle cx="200" cy="505" r="5"/><circle cx="140" cy="500" r="5"/><circle cx="262" cy="505" r="5"/><circle cx="185" cy="370" r="5"/><circle cx="222" cy="395" r="5"/></g>
+                <path d="M142,430 L258,430" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <!-- Hầu gái -->
+              <g data-o="maid">
+                <path d="M136,428 L264,428 L310,522 Q200,548 90,522 Z" fill="#2d2a3a" class="ln"/>
+                <path d="M94,514 Q200,540 306,514 L310,526 Q200,553 90,526 Z" fill="#fff" class="ln"/>
+                <path d="M154,330 Q200,316 246,330 L264,440 L136,440 Z" fill="#2d2a3a" class="ln"/>
+                <path d="M164,350 Q200,343 236,350 L240,432 L268,506 Q200,524 132,506 L160,432 Z" fill="#fff" class="ln"/>
+                <path d="M140,500 Q200,520 260,500" fill="none" stroke="#ffc4d8" stroke-width="4"/>
+                <path d="M152,432 L248,432" stroke="#ff9fbf" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="158" cy="342" r="18" fill="#2d2a3a" class="ln"/>
+                <circle cx="242" cy="342" r="18" fill="#2d2a3a" class="ln"/>
+                <path d="M176,324 Q188,344 200,334 Q212,344 224,324 Q200,330 176,324 Z" fill="#fff" class="ln"/>
+                <g transform="translate(200 338)"><path d="M-14,-6 L-2,0 L-14,7 Z M14,-6 L2,0 L14,7 Z" fill="#ff6f9f" class="ln"/></g>
+              </g>
+              <!-- Kimono -->
+              <g data-o="kimono">
+                <path d="M140,432 L260,432 L274,578 Q200,590 126,578 Z" fill="#e2516a" class="ln"/>
+                <path d="M196,432 L212,580" stroke="#b33a50" stroke-width="3"/>
+                <g fill="#ffd0dc"><circle cx="160" cy="500" r="7"/><circle cx="240" cy="530" r="7"/><circle cx="180" cy="555" r="5"/><circle cx="238" cy="470" r="6"/><circle cx="150" cy="455" r="4"/></g>
+                <path d="M150,330 Q200,318 250,330 L262,440 L138,440 Z" fill="#e2516a" class="ln"/>
+                <path d="M178,322 L204,394 M222,322 L196,394" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                <rect x="138" y="398" width="124" height="34" rx="4" fill="#ffd34d" class="ln"/>
+                <path d="M200,403 l-11,12 l11,12 l11,-12 z" fill="#ff7a59" class="ln"/>
+                <circle cx="158" cy="342" r="17" fill="#e2516a"/>
+                <circle cx="242" cy="342" r="17" fill="#e2516a"/>
+              </g>
+              <!-- Công chúa -->
+              <g data-o="princess">
+                <path d="M140,428 L260,428 Q330,500 336,560 Q200,594 64,560 Q70,500 140,428 Z" fill="#ffa3c4" class="ln"/>
+                <path d="M80,546 Q140,566 200,552 Q260,566 320,546" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                <path d="M106,494 Q160,514 200,502 Q240,514 294,494" fill="none" stroke="#ffd0e2" stroke-width="6" stroke-linecap="round"/>
+                <g fill="#fff"><circle cx="130" cy="525" r="3"/><circle cx="250" cy="480" r="3"/><circle cx="200" cy="530" r="3.5"/><circle cx="290" cy="530" r="3"/><circle cx="165" cy="470" r="2.5"/></g>
+                <path d="M156,330 Q200,318 244,330 L258,435 L142,435 Z" fill="#ff86b0" class="ln"/>
+                <path d="M170,330 Q200,352 230,330" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="200" cy="366" r="7" fill="#7fd6ff" class="ln"/>
+                <circle cx="156" cy="342" r="20" fill="#ffd0e2" class="ln"/>
+                <circle cx="244" cy="342" r="20" fill="#ffd0e2" class="ln"/>
+              </g>
+
+              <circle cx="165" cy="470" r="9" class="dirt"/><circle cx="235" cy="495" r="12" class="dirt"/><circle cx="210" cy="400" r="7" class="dirt"/>
+            </g>
+
+            <rect x="186" y="285" width="28" height="44" class="skin ln"/>
+
+            <!-- Tai mèo -->
+            <g class="earL" data-zone="ear">
+              <path class="hair ln" d="M118,130 L106,36 L178,96 Z"/>
+              <path class="ear-inner" d="M126,118 L118,62 L162,98 Z"/>
+            </g>
+            <g class="earR" data-zone="ear">
+              <path class="hair ln" d="M282,130 L294,36 L222,96 Z"/>
+              <path class="ear-inner" d="M274,118 L282,62 L238,98 Z"/>
+            </g>
+
+            <!-- Mặt -->
+            <g class="head" data-zone="face">
+              <path class="face skin ln" d="M105,190 Q105,95 200,95 Q295,95 295,190 Q295,262 240,296 Q200,316 160,296 Q105,262 105,190 Z"/>
+              <g class="blush" pointer-events="none">
+                <ellipse cx="145" cy="254" rx="17" ry="8"/>
+                <ellipse cx="255" cy="254" rx="17" ry="8"/>
+                <path class="blushLines" d="M134,256 l6,-8 M143,257 l6,-8 M152,257 l6,-8 M244,256 l6,-8 M253,257 l6,-8 M262,257 l6,-8" stroke="#ff5a85" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <circle cx="138" cy="232" r="7" class="dirt"/><circle cx="262" cy="270" r="6" class="dirt"/>
+
+              <g class="eyesOpen" pointer-events="none">
+                <g class="eye">
+                  <ellipse cx="160" cy="212" rx="25" ry="30" fill="#fff"/>
+                  <g clip-path="url(#clipL)"><g class="look">
+                    <ellipse cx="160" cy="216" rx="20" ry="25" fill="url(#irisGrad)"/>
+                    <ellipse cx="160" cy="218" rx="9" ry="12" class="pupil"/>
+                    <circle cx="152" cy="205" r="7" fill="#fff"/>
+                    <circle cx="168" cy="228" r="3.5" fill="#fff" opacity=".9"/>
+                  </g></g>
+                  <path d="M131,200 Q140,178 160,180 Q182,180 190,196" class="lash"/>
+                  <path d="M133,199 L123,192" class="lash thin"/>
+                </g>
+                <g class="eye">
+                  <ellipse cx="240" cy="212" rx="25" ry="30" fill="#fff"/>
+                  <g clip-path="url(#clipR)"><g class="look">
+                    <ellipse cx="240" cy="216" rx="20" ry="25" fill="url(#irisGrad)"/>
+                    <ellipse cx="240" cy="218" rx="9" ry="12" class="pupil"/>
+                    <circle cx="232" cy="205" r="7" fill="#fff"/>
+                    <circle cx="248" cy="228" r="3.5" fill="#fff" opacity=".9"/>
+                  </g></g>
+                  <path d="M269,200 Q260,178 240,180 Q218,180 210,196" class="lash"/>
+                  <path d="M267,199 L277,192" class="lash thin"/>
+                </g>
+                <g class="lids">
+                  <path class="skin" d="M130,212 L130,176 Q160,166 192,176 L192,212 Z"/>
+                  <path class="skin" d="M208,212 L208,176 Q240,166 270,176 L270,212 Z"/>
+                  <path d="M132,211 Q160,219 190,211 M210,211 Q240,219 268,211" class="lash"/>
+                </g>
+              </g>
+              <g class="eyesHappy" pointer-events="none">
+                <path d="M138,220 Q160,192 182,220" class="lash"/>
+                <path d="M218,220 Q240,192 262,220" class="lash"/>
+              </g>
+              <g class="eyesClosed" pointer-events="none">
+                <path d="M136,212 Q160,230 184,212" class="lash"/>
+                <path d="M216,212 Q240,230 264,212" class="lash"/>
+                <path d="M140,218 l-6,6 M150,223 l-3,7 M260,218 l6,6 M250,223 l3,7" class="lash thin"/>
+              </g>
+
+              <circle cx="200" cy="247" r="1.8" fill="#d98c8c"/>
+
+              <path class="mouth mSmile line-mouth" d="M190,266 Q200,275 210,266"/>
+              <g class="mouth mCat">
+                <path class="line-mouth" d="M186,265 Q193,274 200,266 Q207,274 214,265"/>
+                <path d="M204,268 L209,268 L206.5,274 Z" fill="#fff" stroke="#3d2b3f" stroke-width="1"/>
+              </g>
+              <path class="mouth mSad line-mouth" d="M190,273 Q200,264 210,273"/>
+              <ellipse class="mouth mO" cx="200" cy="270" rx="5" ry="6" fill="#9b2f45" stroke="#3d2b3f" stroke-width="2"/>
+              <g class="mouth mOpen">
+                <path d="M188,264 Q200,262 212,264 Q211,282 200,284 Q189,282 188,264 Z" fill="#8a2a3a" stroke="#3d2b3f" stroke-width="2"/>
+                <ellipse cx="200" cy="279" rx="7" ry="3.5" fill="#f08aa0"/>
+              </g>
+
+              <path class="tear" d="M140,240 Q133,253 140,257 Q147,253 140,240 Z" fill="#9fdcff" stroke="#5aa9d6" stroke-width="1.5"/>
+              <text class="vein" x="252" y="160" font-size="30">💢</text>
+            </g>
+
+            <!-- Tóc mái -->
+            <g data-zone="head">
+              <path class="hair ln" d="M104,170 C90,240 100,300 120,344 C124,300 127,250 132,190 Z"/>
+              <path class="hair ln" d="M296,170 C310,240 300,300 280,344 C276,300 273,250 268,190 Z"/>
+              <path class="hair ln" d="M98,205 C92,110 140,78 200,78 C260,78 308,110 302,205 L288,150 L270,192 L256,134 L232,182 L216,126 L200,172 L184,126 L168,182 L144,134 L130,192 L112,150 Z"/>
+              <path class="hair-light-stroke" d="M140,105 Q170,92 200,92" fill="none" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+              <path class="hair ln" d="M200,80 C188,46 218,34 230,52 C214,48 206,60 200,80 Z"/>
+            </g>
+
+            <g pointer-events="none">
+              <path d="M142,168 Q160,160 180,166" class="brow browL"/>
+              <path d="M220,166 Q240,160 258,168" class="brow browR"/>
+            </g>
+
+            <!-- Phụ kiện -->
+            <g pointer-events="none">
+              <g data-a="bow" transform="translate(132 112) rotate(-20)">
+                <path d="M-30,-14 L-4,0 L-30,16 Q-36,1 -30,-14 Z M30,-14 L4,0 L30,16 Q36,1 30,-14 Z" fill="#ff4d7d" class="ln"/>
+                <circle r="8" fill="#ff86a8" class="ln"/>
+              </g>
+              <g data-a="flower" transform="translate(272 118)">
+                <g fill="#ffb7d0" class="ln"><circle cx="0" cy="-12" r="9"/><circle cx="11" cy="-4" r="9"/><circle cx="7" cy="10" r="9"/><circle cx="-7" cy="10" r="9"/><circle cx="-11" cy="-4" r="9"/></g>
+                <circle r="6" fill="#ffd34d" class="ln"/>
+              </g>
+              <g data-a="crown">
+                <path d="M165,90 L170,58 L185,76 L200,50 L215,76 L230,58 L235,90 Z" fill="#ffd34d" class="ln"/>
+                <circle cx="200" cy="80" r="5" fill="#ff4d7d"/><circle cx="180" cy="84" r="3.5" fill="#4fa3ff"/><circle cx="220" cy="84" r="3.5" fill="#4fa3ff"/>
+              </g>
+              <g data-a="glasses" fill="rgba(200,230,255,.18)" stroke="#5a3b4f" stroke-width="4">
+                <circle cx="160" cy="214" r="31"/><circle cx="240" cy="214" r="31"/>
+                <path d="M191,210 Q200,203 209,210" fill="none"/>
+              </g>
+              <g data-a="strawhat">
+                <ellipse cx="200" cy="100" rx="125" ry="22" fill="#f5d49a" class="ln"/>
+                <path d="M140,100 Q142,48 200,46 Q258,48 260,100 Z" fill="#f5d49a" class="ln"/>
+                <path d="M141,88 Q200,98 259,88 L259,100 Q200,110 141,100 Z" fill="#ff6f9f"/>
+              </g>
+              <g data-a="headphones">
+                <path d="M108,185 Q100,58 200,58 Q300,58 292,185" fill="none" stroke="#3d2b3f" stroke-width="15"/>
+                <path d="M108,185 Q100,58 200,58 Q300,58 292,185" fill="none" stroke="#fff" stroke-width="9"/>
+                <rect x="88" y="165" width="26" height="52" rx="12" fill="#ff6f9f" class="ln"/>
+                <rect x="286" y="165" width="26" height="52" rx="12" fill="#ff6f9f" class="ln"/>
+              </g>
+              <g data-a="detective">
+                <path d="M100,100 Q200,82 300,100 Q200,118 100,100 Z" fill="#a07c56" class="ln"/>
+                <path d="M130,98 Q132,48 200,46 Q268,48 270,98 Z" fill="#8a6a4a" class="ln"/>
+                <path d="M134,84 Q200,94 266,84 L268,96 Q200,106 132,96 Z" fill="#4a3022"/>
+              </g>
+              <g data-a="starclip" transform="translate(272 122)">
+                <path d="M0,-18 L5,-6 L18,-6 L8,3 L11,16 L0,9 L-11,16 L-8,3 L-18,-6 L-5,-6 Z" fill="#ffd34d" class="ln"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div id="foam"></div>
+    </div>
+
+    <div id="night"></div>
+    <div id="flash"></div>
+    <button id="storyBtn">📜 Cốt truyện</button>
+
+    <div id="bathBar" class="floating-bar">
+      <span>🧽 Kỳ cọ lên người Mimi</span>
+      <button id="rinseBtn" class="pill">🚿 Xả nước</button>
+    </div>
+  </main>
+
+  <!-- ===== Nút hành động ===== -->
+  <nav id="actions">
+    <!-- data-view: home = trong căn phòng · close = khi đang nói chuyện với Mimi · không ghi = cả hai -->
+    <button data-act="call" data-view="home"><span>🐱</span>Gọi Mimi</button>
+    <button data-act="interact" data-view="close"><span>✋</span>Tương tác</button>
+    <button data-act="talk" data-view="close"><span>💬</span>Trò chuyện</button>
+    <button data-act="feed" data-view="close"><span>🍙</span>Cho ăn</button>
+    <button data-act="bath" data-view="close"><span>🛁</span>Tắm</button>
+    <button data-act="sleep" data-view="close" id="sleepBtn"><span>💤</span>Ngủ</button>
+    <button data-act="wardrobe" data-view="close"><span>👗</span>Tủ đồ</button>
+    <button data-act="play"><span>🎮</span>Chơi</button>
+    <button data-act="back" data-view="close"><span>↩️</span>Về phòng</button>
+    <button data-act="decor" data-view="home" data-lvl="3" data-lock="Lv3"><span>🏠</span>Trang trí</button>
+    <button data-act="town" data-view="home" data-lock="📜"><span>🏙️</span>Ra phố</button>
+    <button data-act="journal" data-view="home"><span>📖</span>Nhật ký</button>
+  </nav>
+</div>
+
+<!-- ===== Phố Mèo ===== -->
+<div id="town">
+  <div class="town-top">
+    <button id="homeBtn" class="pill">🏠 Về nhà</button>
+    <div id="areaTabs"></div>
+    <div class="chip coins"><span>💰</span><b class="coinsVal">0</b></div>
+  </div>
+  <div id="scene">
+    <div class="scene-sky"></div>
+    <div id="sceneDeco"></div>
+    <div id="buildings"></div>
+    <div class="sidewalk"></div>
+    <div id="npcs"></div>
+    <div id="mimiTown"><div class="bubble-say" id="townBubble"></div></div>
+  </div>
+  <div class="town-hint">Chạm vào cửa tiệm để mua sắm, chạm vào các bé mèo để trò chuyện</div>
+</div>
+
+<!-- ===== Bảng chung ===== -->
+<div id="sheet" class="sheet">
+  <div class="sheet-card">
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="close">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- ===== Hộp thoại ===== -->
+<div id="dlg">
+  <div class="dlg-box">
+    <div id="dlgPortrait"></div>
+    <div class="dlg-main">
+      <div id="dlgName"></div>
+      <div id="dlgText"></div>
+      <div id="dlgChoices"></div>
+      <div id="dlgNext">▼</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Visual Novel ===== -->
+<div id="vn">
+  <div id="vnBg"></div>
+  <div id="vnChars"></div>
+  <div id="vnFx"></div>
+  <div id="vnCg"></div>
+  <div id="vnFlash"></div>
+  <div id="vnTitle"></div>
+  <div class="vn-ctrl vn-top">
+    <button id="vnLogBtn" title="Lịch sử thoại">📜 Log</button>
+    <button id="vnAuto" title="Tự động chạy">▶ Auto</button>
+    <button id="vnSkip" title="Tua nhanh (giữ Ctrl)">⏩ Skip</button>
+    <button id="vnHide" title="Ẩn hộp thoại">👁️</button>
+    <button id="vnExit" title="Thoát chương">✕</button>
+  </div>
+  <div id="vnChoices"></div>
+  <div class="vn-box hidden">
+    <div id="vnName"></div>
+    <div id="vnText"></div>
+    <div class="vn-next">▼</div>
+  </div>
+  <div id="vnLog">
+    <div class="log-card"><div class="sheet-head"><h3>📜 Lịch sử thoại</h3><button class="close">✕</button></div><div class="log-list"></div></div>
+  </div>
+</div>
+
+<!-- ===== Mini-game ===== -->
+<div id="game">
+  <div class="game-hud"><span>⏱️ <b id="gTime">25</b>s</span><span>Điểm: <b id="gScore">0</b></span><button id="gQuit" class="pill">Thoát</button></div>
+  <div class="game-hint">Chạm vào 🐟 ⭐ 🍰 để kiếm xu — tránh 💣!</div>
+  <div id="gField"></div>
+  <div id="gResult" class="game-result"></div>
+</div>
+
+<!-- ===== Bắt đầu ===== -->
+<div id="start">
+  <div class="start-card">
+    <div class="start-ears">🐱</div>
+    <h1>Mimi Neko</h1>
+    <p>Mimi và vì sao lạc — một câu chuyện ở Phố Mèo</p>
+    <button id="startBtn" class="pill big">Bắt đầu câu chuyện ✨</button>
+    <small>Làm thân với cô bé tai mèo để mở các chương truyện mới. Lựa chọn của bạn sẽ quyết định kết thúc.</small>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/assets.js"></script>
+<script src="js/data.js"></script>
+<script src="js/story.js"></script>
+<script src="js/story-meta.js"></script>
+<script src="js/game.js"></script>
+<script src="js/vn.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
