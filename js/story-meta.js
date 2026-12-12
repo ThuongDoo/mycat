@@ -8,11 +8,14 @@
 // Ảnh nền tạm (khi ASSETS.backgrounds[key] trống). [emoji, x%, y%, cỡ px]
 const PH_BG = {
   black: { label: 'Màn đen', g: '#0d0b14', deco: [] },
-  home_day: { label: 'Phòng (ban ngày)', g: 'linear-gradient(#ffeef5, #ffd9e8 62%, #f0c3a8 62%)', deco: [['🌤️', 10, 12, 90], ['🧸', 80, 52, 70], ['📚', 74, 22, 44], ['🌱', 86, 22, 40]] },
+  home_day: { label: 'Phòng (ban ngày)', g: 'linear-gradient(#f6f0e6, #ebe0cf 62%, #dcb88c 62%)', deco: [['🌤️', 10, 12, 90], ['🧸', 80, 52, 70], ['📚', 74, 22, 44], ['🌱', 86, 22, 40]] },
   home_night: { label: 'Phòng (ban đêm)', g: 'linear-gradient(#2a2755, #3d3570 62%, #4b3a52 62%)', deco: [['🌙', 14, 12, 60], ['🛏️', 6, 52, 110], ['🕯️', 82, 50, 46]] },
   rain_door: { label: 'Cửa nhà trong đêm mưa', g: 'linear-gradient(#1c2233, #2d3550)', deco: [['🚪', 40, 18, 200], ['💡', 46, 6, 40], ['☔', 80, 62, 60]] },
   street: { label: 'Phố Mèo', g: 'linear-gradient(#9ad8ff, #e3f5ff 55%, #dccbbf 55%)', deco: [['🏪', 6, 26, 110], ['🥐', 40, 30, 90], ['🏠', 74, 26, 110], ['🚲', 8, 70, 50]] },
   bakery: { label: 'Trong tiệm bánh', g: 'linear-gradient(#fff2dd, #ffd9a8 65%, #c98a5a 65%)', deco: [['🥐', 12, 22, 64], ['🍞', 32, 18, 58], ['🧁', 70, 22, 56], ['🍰', 84, 30, 56], ['☕', 50, 20, 50]] },
+  alley: { label: 'Đầu ngõ', g: 'linear-gradient(#a9d8f2, #e6f3f8 50%, #cfc6b8 50%)', deco: [['🏠', 4, 20, 120], ['🧱', 70, 36, 70], ['🌼', 14, 62, 36], ['🪴', 84, 56, 50], ['🐈', 76, 28, 40]] },
+  konbini: { label: 'Cửa hàng tiện lợi', g: 'linear-gradient(#f4f7f8, #e3ecef 64%, #c9d3d8 64%)', deco: [['🍙', 8, 20, 50], ['🥤', 22, 22, 44], ['🍜', 36, 20, 46], ['🧃', 62, 22, 44], ['🍦', 78, 20, 48], ['🧊', 90, 40, 54]] },
+  station: { label: 'Ga tàu', g: 'linear-gradient(#9fd0ef, #e3f2f9 52%, #b9b3aa 52%)', deco: [['🚉', 6, 16, 90], ['🚃', 40, 24, 120], ['🕰️', 84, 10, 50], ['🪑', 76, 58, 60]] },
   park: { label: 'Công viên anh đào', g: 'linear-gradient(#bfe8ff, #fff0f6 58%, #9fdc8f 58%)', deco: [['🌳', 0, 12, 170], ['🌳', 74, 8, 180], ['🌸', 16, 16, 50], ['🌸', 82, 18, 54], ['⛲', 44, 34, 100]] },
   night_market: { label: 'Chợ đêm đèn lồng', g: 'linear-gradient(#141640, #3d2f6e 60%, #3f3559 60%)', deco: [['🏮', 8, 10, 54], ['🏮', 30, 6, 54], ['🏮', 56, 10, 54], ['🏮', 82, 6, 54], ['🍢', 10, 52, 60], ['🔮', 78, 50, 60], ['🎐', 44, 30, 44]] },
   festival: { label: 'Lễ hội Sao Băng', g: 'linear-gradient(#0f1238, #3b2a6b 60%, #2e2645 60%)', deco: [['🎆', 10, 6, 90], ['🎇', 72, 4, 90], ['🏮', 30, 24, 50], ['🏮', 62, 24, 50], ['🎋', 86, 40, 80]] },

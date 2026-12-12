@@ -423,24 +423,121 @@ const FOODS = [
   { id: 'ramen', name: 'Mì ramen', icon: '🍜', price: 20, lvl: 4, hunger: 45 },
 ];
 
-// ---------------- Phố & cửa hàng ----------------
-// story: chương truyện cần hoàn thành để mở khu này · bg: khóa ảnh nền trong ASSETS.backgrounds
+// ---------------- Khu phố ----------------
+// Mỗi khu mở khóa khi xong một chương truyện (story). Các nơi trong TOWN thuộc một khu (area).
 const AREAS = [
-  { id: 'street', name: 'Phố Mua Sắm', icon: '🏪', story: 'ch1', bg: 'street', mimi: { 1: ['Đông người quá… Đi sát tôi vào, đừng để lạc.'], 6: ['Phố đông vui ghê. Ghé tiệm Bà Mướp mua cá trước nhé!'] } },
-  { id: 'park', name: 'Công Viên Anh Đào', icon: '🌸', story: 'ch3', bg: 'park', mimi: { 1: ['Hoa anh đào… cũng đẹp. Đừng có nhìn tôi, nhìn hoa kìa.'], 6: ['Hoa nở rồi kìa! …Lần sau mình mang cơm nắm ra đây ăn nhé.'] } },
-  { id: 'night', name: 'Chợ Đêm Đèn Lồng', icon: '🏮', story: 'ch5', bg: 'night_market', mimi: { 1: ['Đèn lồng sáng quá… Không phải tôi sợ tối đâu.'], 6: ['Đèn lồng lung linh ghê… nắm tay tôi kẻo lạc. …Cậu lạc, không phải tôi.'] } },
+  { id: 'street', name: 'Phố Mua Sắm', icon: '🏪', story: 'ch1' },
+  { id: 'park', name: 'Công Viên Anh Đào', icon: '🌸', story: 'ch3' },
+  { id: 'night', name: 'Chợ Đêm Đèn Lồng', icon: '🏮', story: 'ch5' },
 ];
+// ---------------- Đi dạo phố (kiểu visual novel) ----------------
+// Mỗi nơi là một cảnh: ảnh nền + lời dẫn + Mimi nói một câu, rồi hiện các lựa chọn:
+//   nói chuyện với bé mèo ở đây (NPCS có place = id nơi này) · vào cửa tiệm (shops) · việc để làm (acts) · đi tiếp (go) · về nhà.
+// Trường của một nơi:
+//   area   khu phố trong AREAS — nơi này chỉ mở khi đã xong chương mở khóa khu đó
+//   bg     ảnh nền (ASSETS.backgrounds / PH_BG)
+//   desc   lời dẫn khi tới: một mảng, hoặc theo giờ { day: [...], eve: [...], night: [...] } (chọn ngẫu nhiên)
+//   mimi   Mimi nói khi tới, theo cấp thân mật { 1: [...], 6: [...] }
+//   go     các nơi đi tiếp được từ đây
+// Trường của một việc (acts):
+//   t      chữ trên nút · cost: tốn bao nhiêu xu · lvl: cấp thân mật cần · cd: giây hồi (mặc định 120)
+//   stat / aff   cộng chỉ số / điểm thân mật (chỉ khi hết thời gian hồi)
+//   lines  các dòng hiện ra, viết như kịch bản: { n: 'lời dẫn' } hoặc { t: 'Mimi nói', e: 'biểu cảm' }
+//          t có thể viết theo cấp thân mật: { t: { 1: ['...'], 6: ['...'] } }
+const TOWN = { start: 'gate', places: [
+  { id: 'gate', name: 'Đầu ngõ', icon: '🏘️', area: 'street', bg: 'alley',
+    desc: { day: ['Con ngõ nhỏ trước nhà. Nắng rọi xuống mấy chậu hoa của bà hàng xóm.', 'Tiếng chuông xe đạp leng keng ngoài đầu ngõ.'],
+            eve: ['Hoàng hôn nhuộm cam cả con ngõ. Đâu đó thoang thoảng mùi cơm chiều.'],
+            night: ['Đèn đường vàng vọt. Con ngõ yên ắng, chỉ còn tiếng dế.'] },
+    mimi: { 1: ['Đi đâu thì đi nhanh lên. Tôi không thích đứng giữa đường.', 'Hừ. Ra ngoài một chút cũng được.'], 6: ['Hôm nay mình đi đâu? …Cậu chọn đi.'] },
+    go: ['street', 'konbini', 'station', 'park', 'night'],
+    acts: [
+      { t: '🐾 Chào chú mèo trên tường rào', cd: 300, stat: { fun: 3 }, lines: [
+        { n: 'Một chú mèo mướp nằm phơi bụng trên tường rào, liếc hai người một cái rồi ngáp dài.' },
+        { e: 'angry', t: { 1: ['Nhìn gì? Tôi không phải đồng loại của cậu. …Giờ thì không.'], 6: ['Nó chẳng thèm chào lại. …Hồi trước tôi cũng y như vậy đấy.'] } } ] },
+    ] },
+  { id: 'street', name: 'Phố Mua Sắm', icon: '🏪', area: 'street', bg: 'street', shops: ['clothes', 'furniture'],
+    desc: { day: ['Phố Mua Sắm đông vui. Tiếng rao, tiếng chuông cửa tiệm leng keng khắp nơi.'], eve: ['Các cửa tiệm lần lượt lên đèn. Người tan làm đi lại tấp nập.'], night: ['Phố đã vắng, chỉ còn vài cửa tiệm sáng đèn.'] },
+    mimi: { 1: ['Đông người quá… Đi sát tôi vào, đừng để lạc.'], 6: ['Phố đông vui ghê. Ghé tiệm Bà Mướp mua cá trước nhé!'] },
+    go: ['gate', 'bakery', 'konbini', 'station', 'park'],
+    acts: [
+      { t: '👗 Ngắm tủ kính tiệm váy', cd: 180, stat: { fun: 3 }, lines: [
+        { n: 'Trong tủ kính là một chiếc váy trắng thắt nơ xanh.' },
+        { t: { 1: ['…Tôi không nhìn. Tại kính sáng quá thôi.'], 6: ['Cái váy kia… đẹp nhỉ. Tôi nói vu vơ thôi.'], 9: ['Nếu tôi mặc cái đó, cậu có thấy đẹp không? …Trả lời thật đi.'] } } ] },
+    ] },
+  { id: 'bakery', name: 'Tiệm bánh Bà Mướp', icon: '🥐', area: 'street', bg: 'bakery', shops: ['bakery'],
+    desc: ['Mùi bơ và bánh mì mới nướng ấm cả căn tiệm.', 'Chuông cửa reo leng keng. Quầy bánh đầy ắp.'],
+    mimi: { 1: ['…Đừng nói với bà là tôi thích chỗ này.'], 6: ['Mùi cá nướng! …Ý tôi là, mùi bánh. Cả hai.'] },
+    go: ['street'],
+    acts: [
+      { t: '☕ Ngồi bàn cạnh cửa sổ', cost: 6, cd: 240, stat: { hunger: 10, fun: 5 }, aff: 1, lines: [
+        { n: 'Hai người ngồi bàn cạnh cửa sổ. Bà Mướp mang ra hai cốc sữa ấm và một đĩa cá vụn — “bà mời thêm”.' },
+        { e: 'eat', t: { 1: ['…Ăn thì ăn. Cậu quay mặt đi.'], 6: ['Ngon. …Lần sau lại tới đây nhé.'], 9: ['Ngồi thế này với cậu… giống hẹn hò nhỉ. …Không, tôi không nói gì cả!'] } } ] },
+    ] },
+  { id: 'konbini', name: 'Cửa hàng tiện lợi', icon: '🏬', area: 'street', bg: 'konbini', shops: ['konbini'],
+    desc: { day: ['Cửa tự động mở ra “ting tong”. Điều hòa mát rượi.'], eve: ['Học sinh tan trường ghé mua đồ ăn vặt, ríu rít cả cửa hàng.'], night: ['Cửa hàng tiện lợi sáng trưng giữa phố đêm, như một ngọn hải đăng nhỏ.'] },
+    mimi: { 1: ['Cửa này tự mở! …Tôi biết rồi, không cần giải thích.'], 3: ['Ở đây cái gì cũng có. Trừ cá nướng tử tế.'], 6: ['Mua kem đi. Tôi ăn vị gì cũng được… trừ vị bông cải.'] },
+    go: ['gate', 'street', 'station'],
+    acts: [
+      { t: '🍦 Mua kem que cho Mimi', cost: 5, cd: 120, stat: { fun: 10 }, aff: 1, lines: [
+        { n: 'Hai que kem. Mimi cắn một miếng to rồi nhăn mặt vì buốt răng.' },
+        { e: 'surprised', t: { 1: ['L-lạnh! …Không sao. Mèo không sợ lạnh.'], 6: ['Lạnh quá! …Nhưng ngon. Đổi vị với cậu được không?'], 9: ['Cậu ăn thử của tôi đi. …Đừng cắn miếng to quá đấy!'] } } ] },
+      { t: '📰 Xem kệ tạp chí', cd: 240, stat: { fun: 3 }, lines: [
+        { n: 'Trên kệ là tạp chí “Mèo & Đời Sống”. Trang bìa là một chú mèo đen bóng mượt.' },
+        { t: { 1: ['…Tôi đẹp hơn.'], 6: ['Tôi đẹp hơn con mèo trên bìa. Đúng không? …Trả lời đi.'] } } ] },
+    ] },
+  { id: 'station', name: 'Ga tàu', icon: '🚉', area: 'street', bg: 'station',
+    desc: { day: ['Ga tàu nhỏ của Phố Mèo. Tiếng loa thông báo vọng ra từ sân ga.'], eve: ['Tàu chiều chở đầy người tan làm. Bầu trời cam phản chiếu trên đường ray.'], night: ['Sân ga vắng tanh. Chuyến tàu cuối sắp chạy.'] },
+    mimi: { 1: ['Ồn quá. Tàu là cái hộp sắt biết kêu.'], 3: ['Tàu đi đâu nhỉ? …Tôi hỏi cho vui thôi.'], 6: ['Một ngày nào đó, mình đi tàu ra biển nhé. …Đừng cười.'] },
+    go: ['gate', 'street', 'konbini'],
+    acts: [
+      { t: '🚃 Ngồi ghế chờ xem tàu chạy', cd: 180, stat: { fun: 6 }, aff: 1, lines: [
+        { n: 'Một đoàn tàu ầm ầm lướt qua. Gió thổi tung mái tóc đen của Mimi.' },
+        { e: 'surprised', t: { 1: ['…Đuôi tôi dựng hết lên rồi. Không phải sợ đâu!'], 6: ['Người chủ cũ của tôi… chắc cũng đi một chuyến tàu như thế này.'], 9: ['Hồi trước tôi sợ tiếng tàu lắm. Giờ có cậu ngồi cạnh thì… cũng không sao.'] } } ] },
+      { t: '🗺️ Xem bảng giờ tàu', cd: 0, lines: [
+        { n: 'Bảng giờ tàu ghi: “Phố Mèo → Biển Xanh: 7:00 · 12:00 · 17:30”.' },
+        { t: { 1: ['Biển á? Toàn nước là nước. Ghét.'], 6: ['Biển… nghe nói có nhiều cá lắm. …Tôi chỉ tò mò thôi.'] } } ] },
+    ] },
+  { id: 'park', name: 'Công viên Anh Đào', icon: '🌸', area: 'park', bg: 'park',
+    desc: { day: ['Cánh hoa anh đào bay lả tả. Trẻ con chạy quanh đài phun nước.'], eve: ['Hoàng hôn xuyên qua tán hoa, cả công viên ửng cam.'], night: ['Công viên về đêm, đèn lồng giấy treo dọc lối đi.'] },
+    mimi: { 1: ['Hoa anh đào… cũng đẹp. Đừng có nhìn tôi, nhìn hoa kìa.'], 6: ['Hoa nở rồi kìa! …Lần sau mình mang cơm nắm ra đây ăn nhé.'] },
+    go: ['gate', 'street'],
+    acts: [
+      { t: '🌸 Ngồi ghế đá ngắm hoa', cd: 180, stat: { fun: 6 }, aff: 1, lines: [
+        { n: 'Một cánh hoa khẽ đậu lên tai mèo của Mimi.' },
+        { t: { 1: ['…Gỡ ra giùm. Không, đừng chạm tai! …Thôi, gỡ đi.'], 6: ['Để yên đó. …Trông tôi có xinh hơn không?'] } } ] },
+      { t: '🐟 Cho cá chép ăn', cost: 2, cd: 120, stat: { fun: 5 }, lines: [
+        { n: 'Đàn cá chép đỏ ngoi lên đớp vụn bánh mì. Đuôi Mimi giật giật liên hồi.' },
+        { t: { 1: ['…', '(nhìn chằm chằm, không chớp mắt)'], 6: ['Tôi chỉ cho ăn thôi! Tôi không định bắt! …Đừng nhìn tôi như thế.'] } } ] },
+    ] },
+  { id: 'night', name: 'Chợ Đêm Đèn Lồng', icon: '🏮', area: 'night', bg: 'night_market', shops: ['rare'],
+    desc: ['Hàng trăm chiếc đèn lồng đỏ sáng rực. Mùi xiên nướng thơm lừng cả con phố.'],
+    mimi: { 1: ['Đèn lồng sáng quá… Không phải tôi sợ tối đâu.'], 6: ['Đèn lồng lung linh ghê… nắm tay tôi kẻo lạc. …Cậu lạc, không phải tôi.'] },
+    go: ['gate', 'street'],
+    acts: [
+      { t: '🍢 Ăn xiên cá nướng', cost: 8, cd: 180, stat: { hunger: 15, fun: 5 }, lines: [
+        { n: 'Ông chủ quầy đưa hai xiên cá nướng nóng hổi, còn xèo xèo mỡ.' },
+        { e: 'eat', t: { 1: ['Nóng! …Thổi giùm tôi. Không phải nhờ đâu, ra lệnh đấy.'], 6: ['Ngon quá! Chợ đêm là nhất!'] } } ] },
+      { t: '🎣 Chơi vớt cá giấy', cost: 5, cd: 180, stat: { fun: 8 }, lines: [
+        { n: 'Mimi cầm vợt giấy, mắt sáng rực. Vợt rách ngay lần đầu.' },
+        { e: 'angry', t: { 1: ['Vợt dỏm! Không tính! Lại lần nữa!'], 6: ['Hừ… lần sau tôi bắt bằng tay. Mèo bắt cá bằng tay mới đúng.'] } } ] },
+    ] },
+] };
+
+// Cửa tiệm — đặt vào một nơi bằng "shops" trong TOWN. foods: chỉ bán các món này (mặc định: mọi món)
 const SHOPS = [
-  { id: 'clothes', area: 'street', name: 'Tiệm Váy Nhung', icon: '👗', roof: '#ff8fb6', wall: '#fff0f5', x: 6 },
-  { id: 'bakery', area: 'street', name: 'Tiệm Bánh Bà Mướp', icon: '🥐', roof: '#ffb36b', wall: '#fff6e6', x: 37 },
-  { id: 'furniture', area: 'street', name: 'Nhà Nệm Mèo', icon: '🛋️', roof: '#7fc6a4', wall: '#eefaf3', x: 68 },
-  { id: 'rare', area: 'night', name: 'Sạp Đồ Hiếm', icon: '🔮', roof: '#8f6ad6', wall: '#2f2a55', x: 60 },
+  { id: 'clothes', name: 'Tiệm Váy Nhung', icon: '👗' },
+  { id: 'bakery', name: 'Tiệm Bánh Bà Mướp', icon: '🥐' },
+  { id: 'furniture', name: 'Nhà Nệm Mèo', icon: '🛋️' },
+  { id: 'rare', name: 'Sạp Đồ Hiếm', icon: '🔮' },
+  { id: 'konbini', name: 'Cửa hàng tiện lợi', icon: '🏬', foods: ['milk', 'strawberry', 'pudding', 'ramen', 'broccoli'] },
 ];
 
 // ---------------- Mèo hàng xóm ----------------
+// place: nơi gặp bé mèo này khi đi dạo (id trong TOWN) · area: khu phố (để biết đã mở chưa)
 // chapters: mở theo điểm thân thiết (need). done: true ở node = hoàn thành chương.
 const NPCS = [
-  { id: 'muop', name: 'Bà Mướp', title: 'Chủ tiệm bánh', area: 'street', x: 24, fav: 'fish',
+  { id: 'muop', name: 'Bà Mướp', title: 'Chủ tiệm bánh', area: 'street', place: 'bakery', x: 24, fav: 'fish',
     look: { fur: '#f2a65a', belly: '#fff1dc', eye: '#6bbf59', stripes: '#c9763a', prop: 'apron' },
     idle: ['Hôm nay trời đẹp ghê cháu à.', 'Bánh mới ra lò đấy, thơm không?', 'Nhớ cho Mimi ăn uống đầy đủ nhé.'],
     chapters: [
@@ -460,7 +557,7 @@ const NPCS = [
         c: { t: 'Bà gửi cháu ba con cá nướng. Đừng nói là bà cho, kẻo con bé lại làm bộ không thèm.', reward: { food: { id: 'fish', n: 3 } }, done: true, end: true },
       } },
     ] },
-  { id: 'kuro', name: 'Kuro', title: 'Thám tử mèo đen', area: 'street', x: 82, fav: 'milk',
+  { id: 'kuro', name: 'Kuro', title: 'Thám tử mèo đen', area: 'street', place: 'street', x: 82, fav: 'milk',
     look: { fur: '#3a3346', belly: '#5a5168', eye: '#ffd34d', prop: 'scarf' },
     idle: ['…Gì đấy?', 'Đừng làm phiền, tôi đang điều tra.', 'Hừm. Hôm nay cậu cũng đến à.'],
     chapters: [
@@ -481,7 +578,7 @@ const NPCS = [
         d: { t: 'Dù sao cậu cũng có óc quan sát. Cầm lấy cái mũ thám tử dự phòng của tôi. Đội cho Mimi đi.', reward: { item: 'detective' }, done: true, end: true },
       } },
     ] },
-  { id: 'mochi', name: 'Mochi', title: 'Mèo trắng ham ăn', area: 'park', x: 20, fav: 'cake',
+  { id: 'mochi', name: 'Mochi', title: 'Mèo trắng ham ăn', area: 'park', place: 'park', x: 20, fav: 'cake',
     look: { fur: '#fbfbff', belly: '#ffe9f0', eye: '#4fa3ff', prop: 'leaf', chubby: true },
     idle: ['Nhồm nhoàm…', 'Cậu có ngửi thấy mùi bánh không?', 'Ăn no rồi ngủ là hạnh phúc nhất!'],
     chapters: [
@@ -501,7 +598,7 @@ const NPCS = [
         c: { t: 'Đừng mà! …Thôi được, tớ sẽ tự đi xin lỗi.', reward: { coins: 20 }, done: true, end: true },
       } },
     ] },
-  { id: 'sora', name: 'Sora', title: 'Nhà thơ lang thang', area: 'park', x: 78, fav: 'dango',
+  { id: 'sora', name: 'Sora', title: 'Nhà thơ lang thang', area: 'park', place: 'park', x: 78, fav: 'dango',
     look: { fur: '#9fb3cc', belly: '#e6eef8', eye: '#b07cff', prop: 'beret' },
     idle: ['Gió hôm nay mang mùi hoa…', 'Mỗi cánh hoa rơi là một vần thơ.', 'Ngồi xuống nghe gió hát cùng ta.'],
     chapters: [
@@ -523,7 +620,7 @@ const NPCS = [
         d: { t: '"Hai trái tim nhỏ / Chung một mái nhà ấm áp / Mãi mãi bên nhau." …Ta sẽ đọc bài này cho Mimi nghe.', reward: { coins: 40 }, done: true, end: true },
       } },
     ] },
-  { id: 'luna', name: 'Luna', title: 'Thầy bói sao trời', area: 'night', x: 26, fav: 'strawberry',
+  { id: 'luna', name: 'Luna', title: 'Thầy bói sao trời', area: 'night', place: 'night', x: 26, fav: 'strawberry',
     look: { fur: '#fff3e6', belly: '#ffffff', eye: '#7fd6ff', patches: true, prop: 'witch' },
     idle: ['Sao trời đang thì thầm…', 'Vận mệnh của cậu hôm nay: rất tốt.', 'Đèn lồng đẹp chứ?'],
     chapters: [

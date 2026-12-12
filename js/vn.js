@@ -96,6 +96,7 @@ function vnStep() {
     if (c.choice) return showChoices(c.choice);
     if (c.t !== undefined || c.n !== undefined) return sayLine(c);
   }
+  if (vn.walk) return walkMenu();   // đang đi dạo phố (town.js): hết lời thì hiện các lựa chọn
   endChapter(true);
 }
 
@@ -156,9 +157,11 @@ function showChoices(list) {
   const box = vnEl('#vnChoices');
   box.innerHTML = '';
   list.forEach((c) => {
-    const b = el('button', 'vn-choice', fmt(c.t));
+    const b = el('button', 'vn-choice' + (c.cls ? ' ' + c.cls : ''), fmt(c.t));
     b.onclick = (e) => {
       e.stopPropagation();
+      // run: lựa chọn gọi một hàm (dùng khi đi dạo phố) · keep: giữ nguyên các lựa chọn (mở cửa tiệm, nói chuyện…)
+      if (c.run) { if (!c.keep) box.innerHTML = ''; return c.run(); }
       box.innerHTML = '';
       vnLogLines.push({ name: '▸', text: fmt(c.t) });
       if (vn.first) {
@@ -423,6 +426,7 @@ vnEl('#vnLogBtn').onclick = openVnLog;
 vnEl('#vnLog .close').onclick = () => vnEl('#vnLog').classList.remove('open');
 vnEl('#vnHide').onclick = () => { const b = vnEl('.vn-box'); b.classList.add('peek'); setTimeout(() => document.addEventListener('click', () => b.classList.remove('peek'), { once: true }), 50); };
 vnEl('#vnExit').onclick = () => {
+  if (vn && vn.walk) return closeTown();
   if (confirm('Thoát chương này? Tiến trình của chương sẽ không được lưu.')) {
     if (vn) state.story.bond = Math.max(0, state.story.bond - (vn.bondGain || 0));
     endChapter(false);

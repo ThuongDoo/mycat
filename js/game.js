@@ -329,7 +329,7 @@ function lookAt(dx, dy) {
 // ================== LỜI NÓI & HIỆU ỨNG ==================
 let sayTimer = 0;
 function say(text, ms) {
-  const b = inTown ? $('#townBubble') : $('#bubble');
+  const b = inTown ? $('#walkBubble') : $('#bubble');
   text = lineFmt(text);
   if (!inTown && view === 'home') return homeSay(text, ms);
   if (!inTown && view === 'close') talkSay(text);
@@ -895,7 +895,6 @@ function openDecor() {
 }
 
 // ================== PHỐ MÈO ==================
-let inTown = false, area = 'street';
 function npcState(id) { return state.npc[id] || (state.npc[id] = { friend: 0, ch: 0, met: false }); }
 function addFriend(npc, n) {
   const s = npcState(npc.id);
@@ -903,83 +902,6 @@ function addFriend(npc, n) {
   fx(`+${n} 💛`, innerWidth / 2, innerHeight * 0.55, 'gain');
 }
 
-function areaOpen(a) { return !!state.story.done[a.story]; }
-function storyTitle(id) { const c = byId(STORY, id); return c ? `${c.no}: ${c.title}` : id; }
-function openTown() {
-  if (!areaOpen(AREAS[0])) return toast('🔒 Chưa thể ra phố', `Hoàn thành 📜 ${storyTitle(AREAS[0].story)} để mở khóa`);
-  if (state.sleeping) return say('Zzz… (Mimi đang ngủ)');
-  if (bathMode) return;
-  if (state.stats.energy < 10) { setExpr('sleepy', 1500); return say(mimiLine('tiredOut')); }
-  inTown = true;
-  $('#town').classList.add('open');
-  $('#mimiTown > :not(.bubble-say)')?.remove();
-  $('#mimiTown').prepend(makeMimi());
-  applyLook(); refreshExpr(true);
-  const ok = AREAS.filter(areaOpen);
-  renderArea(ok.some((a) => a.id === area) ? area : ok[0].id);
-}
-function closeTown(silent) {
-  inTown = false;
-  $('#town').classList.remove('open');
-  $('#mimiTown > :not(.bubble-say)')?.remove();
-  if (silent === true) return;
-  state.stats.energy = clamp(state.stats.energy - 5);
-  state.stats.fun = clamp(state.stats.fun + 8);
-  setExpr('happy', 1500);
-  say(mimiLine('home'));
-  updateUI(); save();
-}
-const AREA_DECO = {
-  street: [['☁️', 8, 6, 40], ['☁️', 70, 10, 32], ['🚲', 4, 78, 42], ['🌼', 52, 82, 26], ['🌼', 94, 84, 24], ['🚏', 92, 60, 46]],
-  park: [['🌳', 0, 28, 120], ['🌳', 70, 22, 130], ['🌸', 10, 30, 40], ['🌸', 78, 26, 44], ['🌸', 88, 40, 36], ['⛲', 44, 40, 90], ['🦋', 30, 20, 26], ['🌷', 60, 84, 28], ['🌷', 8, 86, 28]],
-  night: [['🌙', 82, 4, 46], ['⭐', 12, 8, 22], ['⭐', 40, 4, 18], ['⭐', 64, 14, 20], ['🏮', 6, 26, 40], ['🏮', 24, 22, 40], ['🏮', 44, 26, 40], ['🏮', 88, 26, 40], ['🍢', 8, 50, 46], ['🎐', 40, 44, 36]],
-};
-function renderArea(id) {
-  area = id;
-  const a = byId(AREAS, id);
-  const tabs = $('#areaTabs');
-  tabs.innerHTML = '';
-  AREAS.forEach((x) => {
-    const locked = !areaOpen(x);
-    const t = el('button', 'tab' + (x.id === id ? ' sel' : ''), locked ? '🔒 ???' : `${x.icon} ${x.name}`);
-    t.onclick = () => locked ? toast('🔒 Khu phố bí ẩn', `Hoàn thành 📜 ${storyTitle(x.story)} để mở khóa`) : renderArea(x.id);
-    tabs.append(t);
-  });
-  const bgSrc = ASSETS.backgrounds[a.bg];
-  $('#scene').className = 'area-' + id + (bgSrc ? ' has-img' : '');
-  $('#scene').style.backgroundImage = bgSrc ? `url("${bgSrc}")` : '';
-  const deco = $('#sceneDeco');
-  deco.innerHTML = '';
-  if (!bgSrc) AREA_DECO[id].forEach(([e, x, y, s]) => { const d = el('div', 'deco', e); Object.assign(d.style, { left: x + '%', top: y + '%', fontSize: s + 'px' }); deco.append(d); });
-  const bl = $('#buildings');
-  bl.innerHTML = '';
-  SHOPS.filter((s) => s.area === id).forEach((s) => {
-    const b = el('button', 'shop', `<div class="awning"></div><div class="sign">${s.name}</div><div class="door">${s.icon}</div>`);
-    b.style.left = s.x + '%';
-    b.style.setProperty('--roof', s.roof); b.style.setProperty('--wall', s.wall);
-    b.onclick = () => openShop(s);
-    bl.append(b);
-  });
-  const np = $('#npcs');
-  np.innerHTML = '';
-  NPCS.filter((n) => n.area === id).forEach((n) => {
-    const s = npcState(n.id);
-    const ch = n.chapters[s.ch];
-    const fresh = ch && s.friend >= ch.need;
-    const d = el('button', 'npc', `<div class="nm${fresh ? ' new' : ''}">${n.name}</div>${npcArt(n)}`);
-    d.style.left = n.x + '%';
-    d.onclick = () => talkNpc(n);
-    np.append(d);
-  });
-  // Mimi đi bộ tới vị trí mới
-  const m = $('#mimiTown');
-  m.style.left = rand(38, 50) + '%';
-  anim('walk', 1200);
-  setTimeout(() => say(pick([].concat(byLv(a.mimi))), 3200), 300);
-  const k = 'visit_' + id;
-  if (!state.counts[k]) { state.counts[k] = 1; setTimeout(() => gainAff(3), 900); }
-  save();
-}
 
 function talkNpc(npc) {
   const s = npcState(npc.id);
@@ -1002,7 +924,7 @@ function playChapter(npc) {
     s.ch++;
     addFriend(npc, 3);
     gainAff(2);
-    renderArea(area);
+    townRefresh();
     setTimeout(() => say(mimiLine('npcFriend', { npc: npc.name }), 2600), 600);
   } });
 }
@@ -1013,7 +935,7 @@ function npcChat(npc) {
   runDialogue({ start: 'a', nodes: { a: { t: pick(npc.idle), end: true } } }, { npc, onEnd: () => {
     if (ready) { setCd('npc_' + npc.id, 30); addFriend(npc, 1); }
     if (ch && s.friend < ch.need) toast(`💛 ${npc.name}: ${s.friend}/${ch.need}`, 'Tán gẫu và tặng quà để mở khóa câu chuyện tiếp theo');
-    renderArea(area);
+    townRefresh();
   } });
 }
 function openGift(npc) {
@@ -1040,7 +962,7 @@ function giveGift(npc, f) {
   const fav = npc.fav === f.id;
   runDialogue({ start: 'a', nodes: { a: { t: fav ? `Ôi!!! ${f.icon} là món ta thích nhất đấy! Cảm ơn cậu nhiều lắm!` : `${f.icon} à? Cảm ơn cậu nhé, ta sẽ thưởng thức nó.`, end: true } } }, { npc, onEnd: () => {
     addFriend(npc, fav ? 8 : 3);
-    renderArea(area);
+    townRefresh();
   } });
 }
 
@@ -1049,6 +971,7 @@ function shopItems(id) {
   if (id === 'clothes') return [...OUTFITS.filter((x) => x.price > 0 && !x.shop).map(wrap('outfit')), ...HAIRS.filter((x) => x.price > 0).map(wrap('hair')), ...ACCS.filter((x) => x.price > 0 && !x.shop).map(wrap('acc'))];
   if (id === 'furniture') return DECOR.filter((x) => x.price > 0 && !x.shop).map(wrap('decor'));
   if (id === 'bakery') return FOODS.filter((x) => !x.free).map(wrap('food'));
+  if (id === 'konbini') return FOODS.filter((x) => byId(SHOPS, 'konbini').foods.includes(x.id)).map(wrap('food'));
   if (id === 'rare') return [...ACCS.filter((x) => x.shop === 'rare').map(wrap('acc')), ...DECOR.filter((x) => x.shop === 'rare').map(wrap('decor'))];
   return [];
 }
@@ -1212,7 +1135,7 @@ function openJournal() {
         row.innerHTML = `<div style="width:46px">${npcArt(n)}</div><div class="grow"><b>${n.name}</b> <small>${n.title}</small>
           <div class="prog"><i style="width:${(s.friend / FRIEND_MAX) * 100}%"></i></div>
           <div class="note" style="margin:0">💛 ${s.friend}/${FRIEND_MAX} · Chương ${Math.min(s.ch, n.chapters.length)}/${n.chapters.length}</div></div>`;
-      } else row.innerHTML = `<span class="em">❔</span><div class="grow"><b>???</b><div class="note" style="margin:0">${areaLocked ? 'Ở khu phố chưa mở khóa' : `Đang chờ bạn ở ${byId(AREAS, n.area).name}`}</div></div>`;
+      } else row.innerHTML = `<span class="em">❔</span><div class="grow"><b>???</b><div class="note" style="margin:0">${areaLocked ? 'Ở khu phố chưa mở khóa' : `Đang chờ bạn ở ${townPlace(n.place)?.name || byId(AREAS, n.area).name}`}</div></div>`;
       body.append(row);
     });
 
@@ -1231,7 +1154,7 @@ function openJournal() {
 }
 
 // ================== NÚT HÀNH ĐỘNG ==================
-const ACTIONS = { interact: openInteract, talk: openTalk, feed: openFeed, bath: toggleBath, sleep: toggleSleep, play: startGame, wardrobe: openWardrobe, decor: openDecor, town: openTown, journal: openJournal };
+const ACTIONS = { interact: openInteract, talk: openTalk, feed: openFeed, bath: toggleBath, sleep: toggleSleep, play: startGame, wardrobe: openWardrobe, decor: openDecor, town: () => openTown(), journal: openJournal };
 $('#actions').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || dlgOpen()) return;
@@ -1240,7 +1163,6 @@ $('#actions').addEventListener('click', (e) => {
   ACTIONS[b.dataset.act]();
 });
 $('#rinseBtn').onclick = rinse;
-$('#homeBtn').onclick = closeTown;
 $('#affChip').onclick = openJournal;
 
 // ================== VÒNG LẶP ==================

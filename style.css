@@ -285,35 +285,15 @@ body.bathing #girl { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www
 #dlgNext { position: absolute; right: 4px; bottom: -4px; color: var(--pink); animation: pulse .6s infinite alternate; display: none; }
 #dlg.can-next #dlgNext { display: block; }
 
-/* ---------- Phố ---------- */
-#town { position: fixed; inset: 0; z-index: 30; display: none; flex-direction: column; background: #ebe6de; }
-#town.open { display: flex; }
-.town-top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; flex-wrap: wrap; max-width: 780px; width: 100%; margin: 0 auto; }
-#areaTabs { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
-#scene { position: relative; flex: 1; max-width: 780px; width: calc(100% - 20px); margin: 0 auto; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); }
-.scene-sky { position: absolute; inset: 0; background: linear-gradient(#9ad8ff, #e3f5ff 60%); }
-.sidewalk { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: repeating-linear-gradient(90deg, #e9dcd2 0 70px, #dccbbf 70px 73px); border-top: 8px solid #c9b3a5; }
-#scene.area-park .scene-sky { background: linear-gradient(#bfe8ff, #f5f0e8 70%); }
-#scene.area-park .sidewalk { background: linear-gradient(#9fdc8f, #7fc771); border-top-color: #6ab25d; }
-#scene.area-night .scene-sky { background: linear-gradient(#141640, #3d2f6e 70%); }
-#scene.area-night .sidewalk { background: repeating-linear-gradient(90deg, #4a3f66 0 70px, #3f3559 70px 73px); border-top-color: #2e2645; }
-#sceneDeco { position: absolute; inset: 0; pointer-events: none; }
-.deco { position: absolute; line-height: 1; }
-#buildings { position: absolute; left: 0; right: 0; bottom: 28%; height: 52%; }
-.shop { position: absolute; bottom: 0; width: 28%; height: 86%; background: var(--wall); border-radius: 10px 10px 0 0; box-shadow: 0 6px 16px rgba(0,0,0,.15); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; transition: transform .15s; }
-.shop:hover { transform: translateY(-4px); }
-.shop::before { content: ""; position: absolute; top: -18%; left: -6%; right: -6%; height: 24%; background: var(--roof); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); border-radius: 6px; }
-.shop .awning { position: absolute; top: 16%; left: 0; right: 0; height: 12%; background: repeating-linear-gradient(90deg, var(--roof) 0 14px, #fff 14px 28px); }
-.shop .sign { position: absolute; top: 34%; font-weight: 800; font-size: clamp(10px, 2.6vw, 14px); background: #fff; padding: 1px 8px; border-radius: 8px; box-shadow: 0 2px 0 rgba(0,0,0,.1); white-space: nowrap; }
-.shop .door { font-size: clamp(30px, 8vw, 48px); }
-.npc { position: absolute; bottom: 6%; width: 16%; max-width: 110px; cursor: pointer; transform: translateX(-50%); }
-.npc svg { width: 100%; display: block; animation: bob 2.4s ease-in-out infinite; }
-.npc .nm { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 8px; border-radius: 8px; font-weight: 800; font-size: 12px; white-space: nowrap; box-shadow: var(--shadow); }
-.npc .nm.new::after { content: " ❗"; color: #ff4d6d; }
+/* ---------- Đi dạo phố (town.js) ---------- */
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-#mimiTown { position: absolute; bottom: 3%; left: 44%; height: 50%; aspect-ratio: 400 / 610; transform: translateX(-50%); transition: left 1.2s ease-in-out; pointer-events: none; z-index: 2; }
-#mimiTown .bubble-say { top: -6%; left: 50%; min-width: 150px; }
-.town-hint { text-align: center; font-size: 13px; padding: 6px; opacity: .7; font-weight: 600; }
+body.walking #dlg, body.walking #sheet { z-index: 62; }
+body.walking:has(#dlg.open) #vnChoices, body.walking:has(#sheet.open) #vnChoices { visibility: hidden; }
+body.walking #vnChoices { left: auto; right: 3%; top: auto; bottom: 168px; transform: none; width: min(440px, 94%); max-height: calc(100% - 250px); overflow-y: auto; gap: 7px; padding: 4px; }
+body.walking .vn-choice { padding: 7px 14px; font-size: 15px; text-align: left; animation-delay: 0s !important; }
+.vn-choice.go { background: rgba(232, 242, 250, .96); border-color: #a9c7dc; }
+.vn-choice.locked { opacity: .6; }
+#walkBubble { left: 6%; top: 16%; max-width: min(320px, 60%); z-index: 5; }
 
 /* ---------- Mini-game ---------- */
 #game { position: fixed; inset: 0; z-index: 50; background: linear-gradient(#bfe6ff, #f1e9de); display: none; touch-action: none; }
@@ -374,10 +354,6 @@ body.bathing #girl { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www
 .dec img { height: 1em; width: auto; display: block; }
 #decLight.has-img { animation: none; background: none; }
 #decLight.has-img img { height: 60px; margin: 0 auto; }
-#scene.has-img { background-size: cover; background-position: center; }
-#scene.has-img .scene-sky, #scene.has-img .sidewalk { display: none; }
-#scene.has-img .shop { background: transparent; box-shadow: none; }
-#scene.has-img .shop::before, #scene.has-img .shop .awning { display: none; }
 
 /* Nhéo má (hiệu ứng tạm) */
 .girl.pinch .head { animation: pinch .5s ease-out; transform-box: view-box; transform-origin: 255px 254px; }

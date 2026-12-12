@@ -94,6 +94,9 @@ const ASSETS = {
     festival: null,
     sky: null,
     // dùng cho Phố Mèo (cả khi đi dạo lẫn trong truyện)
+    alley: null,         // đầu ngõ trước nhà
+    konbini: null,       // cửa hàng tiện lợi
+    station: null,       // ga tàu
     street: null,
     park: null,
     night_market: null,

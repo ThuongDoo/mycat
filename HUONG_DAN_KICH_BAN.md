@@ -452,3 +452,28 @@ Các trường trong `use`:
 Thêm **chỗ đặt mới** (ví dụ góc bếp): thêm một dòng vào `DECOR_SLOTS` với `at: [x, y]` (điểm giữa-đáy của món đồ) và một nhóm `<g class="h-slot s-<id>"></g>` trong `roomSVG()` ở `js/home.js`; nhớ thêm món `<id>_none` giá 0 và giá trị mặc định trong `room` của `defaults()` (game.js).
 
 Thêm **hình vẽ mới**: viết một hàm trong `FURNI_ART` (home.js) nhận `(x, y)` và trả về SVG; phần tử có `class="scr"` sẽ sáng lên khi món đồ "bật". Có tranh thật thì chỉ cần khai báo `ASSETS.decor[id]`.
+
+## 15. Đi dạo phố (lựa chọn kiểu visual novel)
+
+Bấm **🚶 Dạo phố** ở nhà → Mimi ra phố, màn hình dùng khung VN: lời dẫn + câu của Mimi, rồi hiện các lựa chọn bên phải. Mọi địa điểm nằm trong `TOWN` ở `js/data.js`:
+
+```js
+{
+  id: 'konbini', name: 'Cửa hàng tiện lợi', icon: '🏪',
+  area: 'street',            // khu vực (AREAS) – khóa theo chương
+  bg: 'konbini',             // tên ảnh nền trong ASSETS.backgrounds
+  desc: { day: '...', eve: '...', night: '...' }, // lời dẫn theo giờ (hoặc mảng câu)
+  mimi: { 1: ['...'], 5: ['...'] },               // câu Mimi theo độ thân mật
+  shops: ['konbini'],        // cửa hàng có thể vào (SHOPS)
+  go: ['street', 'station'], // nơi có thể đi tiếp
+  acts: [{                   // hoạt động tại chỗ
+    t: '🍙 Mua cơm nắm ăn thử', cost: 10, cd: 120, lvl: 2,
+    stat: { hunger: 15 }, aff: 2,
+    lines: [{ n: 'Lời dẫn...' }, { t: { 1: '...', 6: '...' }, e: 'happy' }],
+  }],
+}
+```
+
+- NPC hiện ở nơi có `place` trùng `id` (trong `NPCS`).
+- Nơi chưa mở (chương chưa tới) vẫn hiện nhưng bị khóa kèm gợi ý.
+- Thêm địa điểm mới: thêm object vào `TOWN.places`, rồi thêm `id` đó vào `go` của nơi khác để đi tới được. Ảnh nền thật đặt vào `ASSETS.backgrounds.<bg>` (chưa có thì game dùng ảnh tạm).
